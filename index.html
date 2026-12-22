@@ -257,17 +257,15 @@
         setStatus('Please type what website you want first.');
         return;
       }
-
       const btn = document.getElementById('generateBtn');
       btn.disabled = true;
       setStatus('Building your website...');
 
       try {
         const systemPrompt =
-          'You are an expert web developer. Generate a complete, responsive, single-file HTML website (with inline CSS and JavaScript) that works on mobile and desktop. Return ONLY the complete HTML code inside a single ```html code block, with no explanations.';
-
+          'You are an expert web developer. Generate a complete, responsive, single-file HTML website (with inline CSS and JavaScript) that works on mobile and desktop. Return ONLY the complete HTML code inside a single ```html code block, with no explanations.'
         const res = await fetch(
-          `[https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$){encodeURIComponent(apiKey)}`,
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
           {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
